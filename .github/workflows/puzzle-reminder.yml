@@ -1,0 +1,19 @@
+# Every Monday, fails (and GitHub emails you) if fewer than 7 days of puzzles are scheduled.
+name: Puzzle supply reminder
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Need at least a week of puzzles
+        shell: pwsh
+        run: ./check-puzzles.ps1 -MinDaysLeft 7
