@@ -74,7 +74,8 @@ foreach ($p in $puzzles) {
     if ($p.fix)   { Test-Math $tag 'fix' $p.fix }
     if ($p.goal)  { Test-Text $tag 'goal' $p.goal }
     if ($p.why)   { Test-Text $tag 'why' $p.why }
-    if ($p.bad -isnot [int] -or $p.bad -lt 0 -or $p.bad -ge $steps.Count) { $errors.Add("${tag}: 'bad' ($($p.bad)) must be a step index 0..$($steps.Count-1)") }
+    # PowerShell 7 reads JSON whole numbers as [long], Windows PowerShell 5.1 as [int]: accept both.
+    if (-not ($p.bad -is [int] -or $p.bad -is [long]) -or $p.bad -lt 0 -or $p.bad -ge $steps.Count) { $errors.Add("${tag}: 'bad' ($($p.bad)) must be a step index 0..$($steps.Count-1)") }
 }
 
 # Warn about gaps in the schedule (days with no puzzle).
