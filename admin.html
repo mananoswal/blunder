@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blunder · Editor's desk</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-size:15px}
+.wrap.wide{max-width:1180px}
+.bar-top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--rule)}
+.bar-top .inner{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar-top h1{font-family:var(--serif);font-weight:800;font-size:26px;letter-spacing:-.02em;margin:0 8px 0 0}
+.bar-top h1 small{font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-left:8px;vertical-align:4px}
+.conn{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.dot{border:2px solid var(--rule);width:11px;height:11px;border-radius:0}.dot.on{background:var(--mint)} .dot.off{background:var(--yellow)}
+.grow{flex:1}
+.dirty{font-size:13px;font-weight:800;background:var(--yellow);border:2px solid var(--rule);padding:1px 8px}.dirty:empty{display:none}
+.tabs{display:flex;gap:4px;margin:18px 0 16px;border-bottom:2px solid var(--rule)}
+.tabs button{border:2px solid transparent;border-bottom:0;background:none;padding:8px 16px;cursor:pointer;color:var(--muted);margin-bottom:-2px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.tabs button.on{color:var(--ink);background:var(--card);border-color:var(--rule);border-bottom:2px solid var(--card)}
+.banner{border:2px solid var(--rule);box-shadow:3px 3px 0 var(--rule);font-weight:500;border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner.info{background:var(--sky);color:var(--ink)}
+.banner.warn{background:var(--yellow);color:var(--ink)}
+.banner.bad{background:var(--coral);color:var(--ink)}
+.banner.ok{background:var(--mint);color:var(--ink)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:var(--card);border:2px solid var(--rule);border-radius:var(--radius);padding:14px 16px;box-shadow:4px 4px 0 var(--rule)}
+.tile .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+.tile .big{font-family:var(--serif);font-size:38px;font-weight:800;line-height:1.05;margin:6px 0 2px;letter-spacing:-.02em}
+.tile .sub{color:var(--muted);font-size:14px}
+.tile.warn{background:var(--yellow)} .tile.bad{background:var(--coral)} .tile.good{background:var(--mint)}
+.tile.warn .sub,.tile.bad .sub,.tile.good .sub{color:var(--ink)}
+.panelbox{background:var(--card);border:2px solid var(--rule);border-radius:var(--radius);padding:16px 18px;margin-top:18px;box-shadow:4px 4px 0 var(--rule)}
+.panelbox h2{font-family:var(--serif);font-weight:800;font-size:22px;letter-spacing:-.01em;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+ul.issues{margin:0;padding-left:18px} ul.issues li{margin:3px 0}
+li.e{color:var(--bad)} li.w{color:var(--warn)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input[type=text],input[type=search],input[type=number],input[type=date],input[type=password],select,textarea{font:inherit;border:2px solid var(--rule);border-radius:var(--radius);padding:7px 10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--yellow);outline-offset:0}
+.toolbar input[type=search]{max-width:280px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--rule);box-shadow:4px 4px 0 var(--rule)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
+th{background:var(--ink);color:var(--bg);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+td:first-child{font-family:var(--serif);font-weight:800;font-size:17px}
+tr:last-child td{border-bottom:0}
+tr.today td{background:var(--accent-soft)}
+td.acts{white-space:nowrap;text-align:right}
+td.acts .btn{padding:3px 8px;font-size:13px}
+.pill{display:inline-block;border:1.5px solid var(--rule);padding:0 7px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--card);color:var(--ink)}
+.pill.today{background:var(--yellow)} .pill.upcoming{background:var(--sky)}
+.pill.err{background:var(--coral)} .pill.wrn{background:var(--yellow)} .pill.new{background:var(--mint)}
+.field{margin-bottom:12px}
+.field label,.lab{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dialog.big{max-width:1140px;width:96%;padding:0;max-height:calc(100vh - 24px);overflow:hidden}
+dialog.big[open]{display:flex;flex-direction:column}
+dialog.mid{max-width:640px}
+.dlg-head{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:3px solid var(--rule)}
+.dlg-head h2{margin:0;font-size:26px}
+.dlg-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);flex:1;min-height:0}
+.dlg-body>div{overflow:auto;padding:16px 20px}
+.dlg-body .pv{background:var(--bg);border-left:2px solid var(--rule)}
+.dlg-foot{display:flex;gap:10px;padding:12px 20px;border-top:2px solid var(--rule);align-items:center;flex-wrap:wrap;background:var(--card)}
+.steprow{border:2px solid var(--rule);border-radius:var(--radius);padding:10px;margin-bottom:10px;background:var(--card);box-shadow:3px 3px 0 var(--rule)}
+.steprow.err{background:var(--bad-soft)}
+.steprow .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;font-weight:800}
+.steprow .hd>span:first-child{font-family:var(--serif);font-size:18px}
+.steprow .hd .grow{flex:1}
+.steprow .hd label{font-weight:500;display:flex;gap:4px;align-items:center;color:var(--bad)}
+.steprow .two{gap:8px}
+.subtabs{display:flex;gap:4px;margin-left:auto}
+.mini .stmt{font-size:16px;min-height:0;padding:6px 2px}
+.mini .step{cursor:default;padding:8px 12px}
+.mini .step.right{background:var(--coral);animation:none} .mini .step.right .mark{background:var(--yellow)}
+.mini .panel{margin-top:12px;padding-top:12px}
+.pvhead{font-size:13px;color:var(--muted);margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea.code{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:420px;white-space:pre}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:13.5px;max-height:180px;overflow:auto;border:2px solid var(--rule);border-radius:var(--radius);padding:8px;background:var(--card)}
+.checks label{display:flex;gap:6px;align-items:flex-start;font-weight:400}
+.rulerow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.rulerow .cnt{font-size:12.5px;color:var(--muted);white-space:nowrap;width:90px}
+.implist{max-height:300px;overflow:auto;border:2px solid var(--rule);border-radius:var(--radius);margin-top:10px;background:var(--card)}
+.implist div{padding:6px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.implist div:last-child{border-bottom:0}
+.steps-log{font-size:14px;margin-top:10px}
+.steps-log div{margin:3px 0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+ol.how{padding-left:20px;margin:6px 0} ol.how li{margin:4px 0}
+@media (max-width:860px){.dlg-body{display:block;overflow:auto}.dlg-body>div{overflow:visible}.dlg-body .pv{border-left:0;border-top:1px solid var(--line)}.two{grid-template-columns:1fr}.checks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar-top"><div class="inner">
+  <h1>Blunder<small>Editor's desk</small></h1>
+  <span class="conn" id="conn"><span class="dot"></span>Loading…</span>
+  <span class="grow"></span>
+  <span class="dirty" id="dirty"></span>
+  <button class="btn small" id="discardBtn" hidden>Discard changes</button>
+  <button class="btn primary" id="publishBtn" disabled>Publish</button>
+  <button class="btn" id="signinBtn">Sign in</button>
+</div></div>
+
+<div class="wrap wide">
+  <div id="toasts"></div>
+  <div id="banners"></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="dash" class="on">Dashboard</button>
+    <button data-tab="puzzles">Puzzles</button>
+    <button data-tab="rules">Rules</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+  <section id="tab-dash"></section>
+  <section id="tab-puzzles" hidden>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search topic, number or text…">
+      <select id="filter" style="width:auto"><option value="all">All puzzles</option><option value="upcoming">Upcoming</option><option value="past">Past</option><option value="issues">With problems</option></select>
+      <span class="grow"></span>
+      <button class="btn" id="importBtn">Import JSON</button>
+      <button class="btn" id="exportBtn">Download puzzles.json</button>
+      <button class="btn primary" id="newBtn">New puzzle</button>
+    </div>
+    <div id="ptable"></div>
+  </section>
+  <section id="tab-rules" hidden></section>
+  <section id="tab-settings" hidden></section>
+</div>
+
+<!-- sign in -->
+<dialog id="signinDlg" class="mid">
+  <h2>Sign in with GitHub</h2>
+  <p class="muted">The admin saves your changes by committing them to the site's GitHub repository. GitHub then republishes the site in about a minute.</p>
+  <details>
+    <summary><b>How to create an access token</b> (once)</summary>
+    <ol class="how">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Fine-grained tokens → Generate new token</a>.</li>
+      <li>Name it e.g. <i>Blunder admin</i> and pick an expiry date.</li>
+      <li>Under <b>Repository access</b> choose <i>Only select repositories</i> and pick your Blunder repository.</li>
+      <li>Under <b>Repository permissions</b> set <b>Contents: Read and write</b> and <b>Actions: Read-only</b> (to show deploy status).</li>
+      <li>Generate the token, copy it and paste it below.</li>
+    </ol>
+  </details>
+  <div class="field" style="margin-top:12px"><label for="siRepo">Repository (owner/name)</label><input type="text" id="siRepo" placeholder="owner/repository"></div>
+  <div class="field"><label for="siBranch">Branch</label><input type="text" id="siBranch" value="main"></div>
+  <div class="field"><label for="siToken">Access token</label><input type="password" id="siToken" autocomplete="off" placeholder="github_pat_…"></div>
+  <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="siRemember"> Keep me signed in on this device</label>
+  <p class="hint">Without this, you're signed out when the tab closes. The token is stored only in this browser and sent only to api.github.com. Only tick it on your own device.</p>
+  <p id="siErr" class="msg" style="text-align:left"></p>
+  <div class="row"><button class="btn primary" id="siGo">Sign in</button><button class="btn ghost" onclick="this.closest('dialog').close()">Cancel</button></div>
+</dialog>
+
+<!-- puzzle editor -->
+<dialog id="editDlg" class="big">
+  <div class="dlg-head">
+    <h2 id="edTitle">Edit puzzle</h2>
+    <div class="subtabs"><button class="btn small" id="edFormTab">Form</button><button class="btn small ghost" id="edJsonTab">JSON</button></div>
+  </div>
+  <div class="dlg-body">
+    <div id="edLeft"></div>
+    <div class="pv"><div class="pvhead" id="pvHead"></div><div id="pvIssues"></div><div class="mini" id="pv"></div></div>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn danger" id="edDelete">Delete</button>
+    <span class="grow"></span>
+    <span class="hint" id="edNote"></span>
+    <button class="btn" id="edTry">Try it</button>
+    <button class="btn ghost" id="edCancel">Cancel</button>
+    <button class="btn primary" id="edSave">Save</button>
+  </div>
+</dialog>
+
+<!-- import -->
+<dialog id="importDlg" class="mid">
+  <h2>Import puzzles</h2>
+  <p class="muted">Choose one or more <code>.json</code> files, or paste JSON. Each can hold one puzzle <code>{ … }</code> or a list <code>[ { … }, { … } ]</code>.</p>
+  <div class="field"><input type="file" id="impFiles" accept=".json,application/json" multiple></div>
+  <div class="field"><label for="impText">…or paste JSON</label><textarea id="impText" rows="5" class="code" style="min-height:110px"></textarea></div>
+  <div class="field"><label for="impMode">If a puzzle's number is already used</label>
+    <select id="impMode"><option value="replace">Replace the existing puzzle</option><option value="append">Add it at the end with the next free number</option></select></div>
+  <button class="btn" id="impCheck">Check</button>
+  <div id="impResult"></div>
+  <div class="row"><button class="btn primary" id="impGo" disabled>Import</button><button class="btn ghost" onclick="this.closest('dialog').close()">Cancel</button></div>
+</dialog>
+
+<!-- publish -->
+<dialog id="pubDlg" class="mid">
+  <h2>Publish changes</h2>
+  <div id="pubSummary"></div>
+  <div class="field" style="margin-top:12px"><label for="pubMsg">Note for this change (commit message)</label><input type="text" id="pubMsg"></div>
+  <div class="steps-log" id="pubLog"></div>
+  <div class="row"><button class="btn primary" id="pubGo">Publish now</button><button class="btn ghost" id="pubClose">Close</button></div>
+</dialog>
+
+<!-- generic confirm -->
+<dialog id="askDlg" class="mid">
+  <h2 id="askTitle"></h2>
+  <div id="askBody"></div>
+  <div class="row" id="askBtns"></div>
+</dialog>
+
+<script src="render.js"></script>
+<script src="validate.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

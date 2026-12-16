@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Need at least a week of puzzles
-        shell: pwsh
-        run: ./check-puzzles.ps1 -MinDaysLeft 7
+        run: node check-puzzles.js --min-days-left 7
