@@ -103,9 +103,12 @@ a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
 .answer{background:var(--yellow);border:2px solid var(--rule);box-shadow:3px 3px 0 var(--rule);border-radius:var(--radius);padding:6px 12px}
 .takeaway{font-family:var(--serif);font-size:19px;line-height:1.4;font-style:italic}
 .takeaway::before{content:"\201C";font-size:46px;line-height:0;vertical-align:-.38em;margin-right:4px;color:var(--coral);font-style:normal}
-.squares{display:flex;gap:6px;margin:0 0 14px}
-.squares span{width:28px;height:28px;border:2px solid var(--rule)}
-.squares .r{background:var(--mint)} .squares .w{background:var(--coral)} .squares .e{background:var(--card)} .squares .b{background:var(--lilac)}
+.squares{display:flex;gap:6px;margin:0 0 14px;align-items:flex-start}
+.sqbox{display:flex;flex-direction:column;align-items:center;gap:3px}
+.sq{width:28px;height:28px;border:2px solid var(--rule)}
+.sq.r{background:var(--mint)} .sq.w{background:var(--coral)} .sq.e{background:var(--card)} .sq.b{background:var(--lilac)}
+.squares .cap{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.sqgap{width:2px;align-self:stretch;background:var(--rule);margin:0 8px;opacity:.35}
 .tally{display:grid;grid-template-columns:1fr auto;gap:4px 0;max-width:340px;font-size:15px}
 .tally span:nth-child(even){padding-left:24px;text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
 .tally .total{border-top:2px solid var(--rule);padding-top:4px;font-weight:800}

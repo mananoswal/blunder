@@ -202,9 +202,18 @@ function renderResult() {
   d.appendChild(el("h2", "", st.won ? ["Spotted it.", "Solved.", "Just in time."][st.picks.length - 1] : "Out of tries."));
   d.appendChild(el("p", "sub", st.won ? "You found the mistake on try " + st.picks.length + "." : "The mistake was in step " + p.errorStepNumber + "."));
   const sq = el("div", "squares"); sq.setAttribute("aria-hidden", "true");
-  st.picks.forEach(i => sq.appendChild(el("span", i === bad(p) ? "r" : "w")));
-  for (let i = st.picks.length; i < 3; i++) sq.appendChild(el("span", "e"));
-  if (st.won && hasBonus(p)) sq.appendChild(el("span", st.rule === p.rule ? "b" : "e"));
+  const box = (cls, cap, tip) => { const f = el("span", "sqbox"); f.title = tip; f.appendChild(el("span", "sq " + cls)); f.appendChild(el("span", "cap", cap)); sq.appendChild(f); };
+  for (let i = 0; i < 3; i++) {
+    const pick = st.picks[i];
+    if (pick === undefined) box("e", "Try " + (i + 1), "Try " + (i + 1) + ": not needed");
+    else if (pick === bad(p)) box("r", "Try " + (i + 1), "Try " + (i + 1) + ": found the mistake");
+    else box("w", "Try " + (i + 1), "Try " + (i + 1) + ": that step was fine");
+  }
+  if (st.won && hasBonus(p)) {
+    sq.appendChild(el("span", "sqgap"));
+    const ok = st.rule === p.rule;
+    box(ok ? "b" : "w", "Bonus", ok ? "Bonus question: right rule" : "Bonus question: wrong rule");
+  }
   d.appendChild(sq);
   const tally = el("div", "tally");
   const line = (label, val, cls) => { tally.appendChild(el("span", cls || "", label)); tally.appendChild(el("span", cls || "", val)); };

@@ -235,7 +235,8 @@ function ask(title, body, buttons) {
     (Array.isArray(body) ? body : [body]).forEach(x => b.appendChild(typeof x === "string" ? el("p", "", x) : x));
     const row = $("askBtns"); row.innerHTML = "";
     buttons.forEach(([label, value, cls]) => row.appendChild(btn(label, cls, () => { d.close(); res(value); })));
-    d.onclose = () => res(null);
+    // A close event from the previous ask() can arrive after this one has opened: ignore it.
+    d.onclose = () => { if (!d.open) res(null); };
     d.showModal();
   });
 }
@@ -361,7 +362,7 @@ async function confirmPastChange(puzzles, what) {
   const past = puzzles.filter(p => p && dateOf(p) <= todayStr);
   if (!past.length) return true;
   return await ask("Change a puzzle that has already been played?", [
-    "This " + what + " affects puzzle " + past.map(p => "#" + p.number).join(", ") + ", which is today's or a past puzzle. Players' history and shared results refer to these numbers."
+    "This " + what + " affects puzzle " + past.map(p => "#" + p.number).join(", ") + (past.length > 1 ? ", which are today's or past puzzles." : ", which is today's or a past puzzle.") + " Players' history and shared results refer to these numbers."
   ], [["Go ahead", true, "primary"], ["Cancel", false, "ghost"]]);
 }
 async function swap(a, b) {
@@ -377,7 +378,6 @@ function duplicate(p) {
   data.puzzles.push(c); changed(); openEditor(c);
 }
 async function removePuzzle(p) {
-  if (!(await confirmPastChange([p], "deletion"))) return;
   const later = data.puzzles.filter(q => q.number > p.number);
   const choice = await ask("Delete puzzle #" + p.number + "?", [
     "\"" + (p.topic || "untitled") + "\", scheduled for " + fmtDate(dateOf(p)) + ".",
@@ -386,7 +386,7 @@ async function removePuzzle(p) {
     ? [["Delete and close the gap", "shift", "danger"], ["Delete and leave the day empty", "gap", "ghost danger"], ["Cancel", null, "ghost"]]
     : [["Delete", "gap", "danger"], ["Cancel", null, "ghost"]]);
   if (!choice) return;
-  if (choice === "shift" && later.some(q => dateOf(q) <= todayStr) && !(await confirmPastChange(later, "shift"))) return;
+  if (!(await confirmPastChange(choice === "shift" ? [p, ...later] : [p], "deletion"))) return;
   data.puzzles = data.puzzles.filter(q => q !== p);
   if (choice === "shift") later.sort(byNum).forEach(q => setNumber(q, q.number - 1));
   changed();
